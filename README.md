@@ -1,9 +1,7 @@
 <h1 align="center">RelRL: Scene-Graph World Models with Graph-Derived Progress</h1>
 
 <p align="center">
-  <a href="#citation">Paper</a> &nbsp;|&nbsp;
-  <a href="https://wandb.ai/letuanhf-hanoi-university-of-science-and-technology/RelRL">Training logs</a> &nbsp;|&nbsp;
-  <a href="#citation">BibTeX</a>
+  <a href="https://wandb.ai/letuanhf-hanoi-university-of-science-and-technology/RelRL">Training logs (W&B)</a>
 </p>
 
 Official code for **RelRL**, a world model that reads a structured scene graph next to the image and
@@ -20,7 +18,7 @@ flowchart LR
     R --> A["actor / critic"]
     R --> GD["graph decoder<br/>nodes + relations"]
     R --> P["progress head<br/>potential in [0, 1]"]
-    P -. "potential-difference reward" .-> A
+    P -.->|"potential-difference reward"| A
 ```
 
 - **Scene graph.** A per-step graph is built from segmentation or simulator state. Nodes are the robot
@@ -92,7 +90,7 @@ bash sim_vla/run_tests.sh
 
 ## Citation
 
-A paper link and BibTeX will be added on release. Until then, please cite the repository:
+If you use this code, please cite:
 
 ```bibtex
 @misc{relrl2026,
