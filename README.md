@@ -1,34 +1,5 @@
 <h1 align="center">RelRL: Scene-Graph World Models with Graph-Derived Progress</h1>
 
-<p align="center">
-  <a href="https://wandb.ai/letuanhf-hanoi-university-of-science-and-technology/RelRL">Training logs (W&B)</a>
-</p>
-
-Official code for **RelRL**, a world model that reads a structured scene graph next to the image and
-learns a task-progress signal from graph relations (contact, grasp, support, containment, distance
-bins). It extends [R2-Dreamer](https://github.com/NM512/r2dreamer) and is evaluated on ManiSkill and
-MS-HAB manipulation, and on real SO-101 robot data through a SmolVLA imitation pipeline.
-
-```mermaid
-flowchart LR
-    I["image + robot state"] --> E["conv encoder"]
-    G["scene graph<br/>nodes + typed edges"] --> GE["graph encoder"]
-    E --> R["RSSM"]
-    GE --> R
-    R --> A["actor / critic"]
-    R --> GD["graph decoder<br/>nodes + relations"]
-    R --> P["progress head<br/>potential in [0, 1]"]
-    P -.->|"potential-difference reward"| A
-```
-
-- **Scene graph.** A per-step graph is built from segmentation or simulator state. Nodes are the robot
-  and named objects; edges are typed relations with a distance bin and a change label.
-- **Graph world model.** A compact graph encoder and decoder over real edges only, attached to the
-  R2-Dreamer RSSM. Plain PyTorch, no GNN dependency.
-- **Progress.** An end-effector-to-target stage table becomes a bounded potential. It is trained as a
-  regression head and used as potential-difference reward shaping.
-- **Imitation.** The trained world model is frozen and a SmolVLA policy is trained on its features.
-
 ## Getting started
 
 Tested on Linux with Python 3.11 and an NVIDIA GPU. One script builds the conda environment:
