@@ -1,0 +1,279 @@
+{
+  "_schema_version": 1,
+  "env_id": "PullCubeTool-v1",
+  "roles": {
+    "movable": "actor:l_shape_tool",
+    "destination": "actor:cube",
+    "reference": "spatial:pull_goal_region"
+  },
+  "notes": [
+    "The pull reference is the live robot-base goal region used by the environment's exact success test: planar cube-to-base distance < 0.6 m. The old table-origin proxy is deliberately absent.",
+    "The object-region ladder is planar only. Its finest mined edge is outside the 0.6 m success boundary, so reached implies every weighted distance rung and terminal potential is 1.0.",
+    "support-compatibility(cube, l_shape_tool) is absent: the support bucket was excluded at 15.7% presence, so no components back it and it would score unobserved forever.",
+    "height-offset is not used for the pull: the cube slides along the table, so its height never changes."
+  ],
+  "phases": [
+    {
+      "name": "approach_tool",
+      "src": "ee",
+      "dst": "movable",
+      "weight": 0.25,
+      "clauses": [
+        {
+          "relation": "planar-distance",
+          "src": "ee",
+          "dst": "movable",
+          "labels": [
+            "far",
+            "medium",
+            "near",
+            "very-near"
+          ],
+          "weight": 0.0375
+        },
+        {
+          "relation": "planar-distance",
+          "src": "ee",
+          "dst": "movable",
+          "labels": [
+            "medium",
+            "near",
+            "very-near"
+          ],
+          "weight": 0.0375
+        },
+        {
+          "relation": "planar-distance",
+          "src": "ee",
+          "dst": "movable",
+          "labels": [
+            "near",
+            "very-near"
+          ],
+          "weight": 0.0375
+        },
+        {
+          "relation": "planar-distance",
+          "src": "ee",
+          "dst": "movable",
+          "labels": [
+            "very-near"
+          ],
+          "weight": 0.0375
+        },
+        {
+          "relation": "grasp-compatibility",
+          "src": "ee",
+          "dst": "movable",
+          "labels": [
+            "poor-match",
+            "partial-match",
+            "match"
+          ],
+          "weight": 0.033333
+        },
+        {
+          "relation": "grasp-compatibility",
+          "src": "ee",
+          "dst": "movable",
+          "labels": [
+            "partial-match",
+            "match"
+          ],
+          "weight": 0.033333
+        },
+        {
+          "relation": "grasp-compatibility",
+          "src": "ee",
+          "dst": "movable",
+          "labels": [
+            "match"
+          ],
+          "weight": 0.033334
+        }
+      ],
+      "completion": {
+        "relation": "contact",
+        "labels": [
+          "holds"
+        ]
+      }
+    },
+    {
+      "name": "grasp_tool",
+      "src": "ee",
+      "dst": "movable",
+      "weight": 0.1,
+      "clauses": [
+        {
+          "relation": "grasp",
+          "src": "ee",
+          "dst": "movable",
+          "labels": [
+            "holds"
+          ],
+          "weight": 0.1
+        }
+      ],
+      "completion": {
+        "relation": "grasp",
+        "labels": [
+          "holds"
+        ]
+      }
+    },
+    {
+      "name": "reach_cube",
+      "src": "movable",
+      "dst": "destination",
+      "weight": 0.5,
+      "clauses": [
+        {
+          "relation": "planar-distance",
+          "src": "movable",
+          "dst": "destination",
+          "labels": [
+            "far",
+            "medium",
+            "near",
+            "very-near"
+          ],
+          "weight": 0.08
+        },
+        {
+          "relation": "planar-distance",
+          "src": "movable",
+          "dst": "destination",
+          "labels": [
+            "medium",
+            "near",
+            "very-near"
+          ],
+          "weight": 0.08
+        },
+        {
+          "relation": "planar-distance",
+          "src": "movable",
+          "dst": "destination",
+          "labels": [
+            "near",
+            "very-near"
+          ],
+          "weight": 0.08
+        },
+        {
+          "relation": "planar-distance",
+          "src": "movable",
+          "dst": "destination",
+          "labels": [
+            "very-near"
+          ],
+          "weight": 0.08
+        },
+        {
+          "relation": "contact-compatibility",
+          "src": "movable",
+          "dst": "destination",
+          "labels": [
+            "poor-match",
+            "partial-match",
+            "match"
+          ],
+          "weight": 0.06
+        },
+        {
+          "relation": "contact-compatibility",
+          "src": "movable",
+          "dst": "destination",
+          "labels": [
+            "partial-match",
+            "match"
+          ],
+          "weight": 0.06
+        },
+        {
+          "relation": "contact-compatibility",
+          "src": "movable",
+          "dst": "destination",
+          "labels": [
+            "match"
+          ],
+          "weight": 0.06
+        }
+      ],
+      "completion": {
+        "relation": "contact",
+        "labels": [
+          "holds"
+        ]
+      }
+    },
+    {
+      "name": "pull",
+      "src": "destination",
+      "dst": "reference",
+      "weight": 0.15,
+      "clauses": [
+        {
+          "relation": "planar-distance",
+          "src": "destination",
+          "dst": "reference",
+          "labels": [
+            "far",
+            "medium",
+            "near",
+            "very-near"
+          ],
+          "weight": 0.0225
+        },
+        {
+          "relation": "planar-distance",
+          "src": "destination",
+          "dst": "reference",
+          "labels": [
+            "medium",
+            "near",
+            "very-near"
+          ],
+          "weight": 0.0225
+        },
+        {
+          "relation": "planar-distance",
+          "src": "destination",
+          "dst": "reference",
+          "labels": [
+            "near",
+            "very-near"
+          ],
+          "weight": 0.0225
+        },
+        {
+          "relation": "planar-distance",
+          "src": "destination",
+          "dst": "reference",
+          "labels": [
+            "very-near"
+          ],
+          "weight": 0.0225
+        },
+        {
+          "relation": "reached",
+          "src": "destination",
+          "dst": "reference",
+          "labels": [
+            "holds"
+          ],
+          "weight": 0.06
+        }
+      ],
+      "completion": {
+        "relation": "reached",
+        "src": "destination",
+        "dst": "reference",
+        "labels": [
+          "holds"
+        ]
+      }
+    }
+  ]
+}

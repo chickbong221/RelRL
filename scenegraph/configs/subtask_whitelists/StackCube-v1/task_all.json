@@ -1,0 +1,108 @@
+{
+  "_schema_version": 4,
+  "subtask": "task",
+  "task_group": "StackCube-v1",
+  "target": "all",
+  "members": {
+    "actor:cubeA": {
+      "roles": [
+        "interacted"
+      ],
+      "interaction_types": [
+        "contact",
+        "grasp",
+        "support"
+      ],
+      "kind": "actor"
+    },
+    "actor:cubeB": {
+      "roles": [
+        "interacted",
+        "support"
+      ],
+      "interaction_types": [
+        "contact",
+        "support"
+      ],
+      "kind": "actor"
+    },
+    "actor:table-workspace": {
+      "roles": [
+        "interacted",
+        "support"
+      ],
+      "interaction_types": [
+        "contact",
+        "support"
+      ],
+      "kind": "actor"
+    }
+  },
+  "bin_edges": {
+    "grasp-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "contact-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "support-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "contain-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "ee-object-planar-distance": [
+      0.0030207734555006025,
+      0.07385522723197938,
+      0.1338742643594742,
+      0.2026634573936463
+    ],
+    "ee-object-planar-distance-change": [
+      -0.04190896953642363,
+      -0.005820690213392172,
+      0.005820690213392172,
+      0.04190896953642363
+    ],
+    "ee-object-height-offset": [
+      -0.6162718749046326,
+      -0.2054239583015442,
+      0.2054239583015442,
+      0.6162718749046326
+    ],
+    "ee-object-height-offset-change": [
+      -0.027382148265838603,
+      -0.003803076148033139,
+      0.003803076148033139,
+      0.027382148265838603
+    ],
+    "object-object-planar-distance": [
+      0.0757884293794632,
+      0.11532823741436005,
+      0.155391126871109,
+      0.2086485624313355
+    ],
+    "object-object-planar-distance-change": [
+      -0.039019997912099466,
+      -0.0054194441544582585,
+      0.0054194441544582585,
+      0.039019997912099466
+    ],
+    "object-object-height-offset": [
+      -0.03350215145130972,
+      -0.011167383817103239,
+      0.011167383817103239,
+      0.03350215145130972
+    ],
+    "object-object-height-offset-change": [
+      -0.02686644161856628,
+      -0.003731450224800872,
+      0.003731450224800872,
+      0.02686644161856628
+    ]
+  },
+  "episodes": 300
+}

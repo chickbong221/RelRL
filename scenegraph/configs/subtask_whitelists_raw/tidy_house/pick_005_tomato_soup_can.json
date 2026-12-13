@@ -1,0 +1,321 @@
+{
+  "_schema_version": 5,
+  "subtask": "pick",
+  "task_group": "tidy_house",
+  "membership_policy": "full-evidence",
+  "target": "actor:005_tomato_soup_can",
+  "members": {
+    "actor:002_master_chef_can": {
+      "roles": [
+        "interacted"
+      ],
+      "interaction_types": [
+        "contact",
+        "support"
+      ],
+      "kind": "actor",
+      "name": "env-7_002_master_chef_can-0",
+      "interaction_rollouts": 5,
+      "family": "manipuland"
+    },
+    "actor:005_tomato_soup_can": {
+      "roles": [
+        "interacted"
+      ],
+      "interaction_types": [
+        "contact",
+        "grasp",
+        "support"
+      ],
+      "kind": "actor",
+      "name": "obj_0",
+      "interaction_rollouts": 30,
+      "family": "manipuland"
+    },
+    "actor:010_potted_meat_can": {
+      "roles": [
+        "interacted"
+      ],
+      "interaction_types": [
+        "contact",
+        "support"
+      ],
+      "kind": "actor",
+      "name": "env-1_010_potted_meat_can-0",
+      "interaction_rollouts": 3,
+      "family": "manipuland"
+    },
+    "actor:frl_apartment_sofa": {
+      "roles": [
+        "support"
+      ],
+      "interaction_types": [
+        "support"
+      ],
+      "kind": "actor",
+      "name": "scs-[0,1,2,3,4,5,6,7]_frl_apartment_sofa-7",
+      "support_rollouts": 4,
+      "supports": [
+        "actor:005_tomato_soup_can"
+      ],
+      "structural_surface": true,
+      "structural_surface_reason": "collision half-extent 0.400m horizontal >= 0.3m",
+      "family": "structural-surface"
+    },
+    "actor:frl_apartment_table_01": {
+      "roles": [
+        "support"
+      ],
+      "interaction_types": [
+        "support"
+      ],
+      "kind": "actor",
+      "name": "scs-[0,1,2,3,4,5,6,7]_frl_apartment_table_01-6",
+      "support_rollouts": 1,
+      "supports": [
+        "actor:005_tomato_soup_can"
+      ],
+      "structural_surface": true,
+      "structural_surface_reason": "collision half-extent 0.371m horizontal >= 0.3m",
+      "family": "structural-surface"
+    },
+    "actor:frl_apartment_table_02": {
+      "roles": [
+        "support"
+      ],
+      "interaction_types": [
+        "support"
+      ],
+      "kind": "actor",
+      "name": "scs-[0,1,2,3,4,5,6,7]_frl_apartment_table_02-5",
+      "support_rollouts": 8,
+      "supports": [
+        "actor:005_tomato_soup_can"
+      ],
+      "structural_surface": true,
+      "structural_surface_reason": "collision half-extent 0.459m horizontal >= 0.3m",
+      "family": "structural-surface"
+    },
+    "actor:frl_apartment_tvstand": {
+      "roles": [
+        "support"
+      ],
+      "interaction_types": [
+        "support"
+      ],
+      "kind": "actor",
+      "name": "scs-[0,1,2,3,4,5,6,7]_frl_apartment_tvstand-2",
+      "support_rollouts": 8,
+      "supports": [
+        "actor:005_tomato_soup_can"
+      ],
+      "structural_surface": true,
+      "structural_surface_reason": "collision half-extent 0.301m horizontal >= 0.3m",
+      "family": "structural-surface"
+    },
+    "link:kitchen_counter-0/body": {
+      "roles": [
+        "interacted",
+        "support"
+      ],
+      "interaction_types": [
+        "contact",
+        "support"
+      ],
+      "kind": "link",
+      "name": "body",
+      "interaction_rollouts": 8,
+      "support_rollouts": 17,
+      "supports": [
+        "actor:002_master_chef_can",
+        "actor:005_tomato_soup_can",
+        "actor:010_potted_meat_can"
+      ],
+      "structural_surface": true,
+      "structural_surface_reason": "collision half-extent 0.328m horizontal >= 0.3m",
+      "family": "structural-surface"
+    },
+    "spatial:ee_rest_site": {
+      "roles": [
+        "spatial"
+      ],
+      "interaction_types": [],
+      "kind": "spatial"
+    }
+  },
+  "sites": {
+    "spatial:ee_rest_site": {
+      "site_type": "point",
+      "subject": "ee",
+      "metric": "euclidean",
+      "source": "origin",
+      "provider": "mshab_ee_rest",
+      "provenance": "MS-HAB PickSubtask success requires the end effector back at rest while still holding the object: norm(tcp - base_link.pose * ee_rest_pos_wrt_base) <= pick_cfg.ee_rest_thresh, both read live. The robot-static and object-static halves of success are separate conditions and are not expressed by this site. Scoped to pick: no other subtask defines an ee_rest_thresh."
+    }
+  },
+  "bin_edges": {
+    "grasp-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "contact-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "support-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "contain-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "grasp-compatibility-change": [
+      -0.029328602419171824,
+      -0.004073417002662754,
+      0.004073417002662754,
+      0.029328602419171824
+    ],
+    "contact-compatibility-change": [
+      -0.024438400494751898,
+      -0.003394222290937764,
+      0.003394222290937764,
+      0.024438400494751898
+    ],
+    "support-compatibility-change": [
+      -0.014555857625779583,
+      -0.0020216468924693864,
+      0.0020216468924693864,
+      0.014555857625779583
+    ],
+    "ee-object-planar-distance": [
+      0.17264019955262647,
+      0.34528039910525293,
+      0.5179205986578793,
+      0.6905607982105059
+    ],
+    "ee-object-planar-distance-change": [
+      -0.05148674641902329,
+      -0.007150937002642123,
+      0.007150937002642123,
+      0.05148674641902329
+    ],
+    "ee-object-height-offset": [
+      -0.5375561356544495,
+      -0.17918537855148314,
+      0.17918537855148314,
+      0.5375561356544495
+    ],
+    "ee-object-height-offset-change": [
+      -0.06501731872558594,
+      -0.00903018315633138,
+      0.00903018315633138,
+      0.06501731872558594
+    ],
+    "object-object-planar-distance": [
+      0.2131289347034307,
+      0.4262578694068614,
+      0.639386804110292,
+      0.8525157388137228
+    ],
+    "object-object-planar-distance-change": [
+      -0.026273169905165004,
+      -0.0036490513757173617,
+      0.0036490513757173617,
+      0.026273169905165004
+    ],
+    "object-object-height-offset": [
+      -0.5349601978547773,
+      -0.17832006595159244,
+      0.17832006595159244,
+      0.5349601978547773
+    ],
+    "object-object-height-offset-change": [
+      -0.031900825457761336,
+      -0.004430670202466853,
+      0.004430670202466853,
+      0.031900825457761336
+    ],
+    "ee-structural-surface-height-offset": [
+      -0.3068998961096243,
+      -0.10229996536987478,
+      0.10229996536987478,
+      0.3068998961096243
+    ],
+    "ee-structural-surface-height-offset-change": [
+      -0.09634790445213058,
+      -0.013381653396129248,
+      0.013381653396129248,
+      0.09634790445213058
+    ],
+    "ee-manipuland-height-offset": [
+      -0.2232434034347534,
+      -0.07441446781158448,
+      0.07441446781158448,
+      0.2232434034347534
+    ],
+    "ee-manipuland-height-offset-change": [
+      -0.03258436918258667,
+      -0.004525606830914815,
+      0.004525606830914815,
+      0.03258436918258667
+    ],
+    "ee-site-planar-distance": [
+      0.07196288905921575,
+      0.1439257781184315,
+      0.2158886671776472,
+      0.287851556236863
+    ],
+    "ee-site-height-offset": [
+      -0.30054726289901057,
+      -0.10018242096633685,
+      0.10018242096633685,
+      0.30054726289901057
+    ]
+  },
+  "bin_stats_robust": {
+    "contact_compatibility": 0.7375182251633222,
+    "contact_compatibility_change": 0.04073066749125317,
+    "ee_manipuland_height_offset": 0.37207233905792236,
+    "ee_manipuland_height_offset_change": 0.05430728197097778,
+    "ee_object_height_offset": 0.8959268927574158,
+    "ee_object_height_offset_change": 0.10836219787597656,
+    "ee_object_planar_distance": 0.8632009977631323,
+    "ee_object_planar_distance_change": 0.08581124403170548,
+    "ee_site_height_offset": 0.5009121048316842,
+    "ee_site_planar_distance": 0.3598144452960787,
+    "ee_structural_surface_height_offset": 0.5114998268493739,
+    "ee_structural_surface_height_offset_change": 0.16057984075355097,
+    "grasp_compatibility": 0.641150146951919,
+    "grasp_compatibility_change": 0.04888100403195304,
+    "object_object_height_offset": 0.8916003297579622,
+    "object_object_height_offset_change": 0.053168042429602234,
+    "object_object_planar_distance": 1.0656446735171534,
+    "object_object_planar_distance_change": 0.04378861650860834,
+    "support_compatibility": 0.8424178518478673,
+    "support_compatibility_change": 0.024259762709632638
+  },
+  "bin_stats_observed": {
+    "contact_compatibility": 1.0,
+    "contact_compatibility_change": 0.6013643953023691,
+    "ee_manipuland_height_offset": 0.7919830977916718,
+    "ee_manipuland_height_offset_change": 0.31481876969337463,
+    "ee_object_height_offset": 1.2704102732241154,
+    "ee_object_height_offset_change": 0.31481876969337463,
+    "ee_object_planar_distance": 1.9038429120713893,
+    "ee_object_planar_distance_change": 0.3849955758096042,
+    "ee_site_height_offset": 0.7665282561214894,
+    "ee_site_planar_distance": 0.5079275381679509,
+    "ee_structural_surface_height_offset": 0.8256495254601115,
+    "ee_structural_surface_height_offset_change": 0.3148186488111448,
+    "grasp_compatibility": 0.8442080642188282,
+    "grasp_compatibility_change": 0.6462642939765146,
+    "object_object_height_offset": 1.1451187698523442,
+    "object_object_height_offset_change": 0.914065018423662,
+    "object_object_planar_distance": 1.6269310102980996,
+    "object_object_planar_distance_change": 0.7273264050873954,
+    "support_compatibility": 1.0,
+    "support_compatibility_change": 0.48479579273106105
+  },
+  "_n_successful_rollouts": 30
+}

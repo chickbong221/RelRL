@@ -1,0 +1,88 @@
+# TEEMO sim-probe thresholds.
+#
+# Bin edges for spatial, affordance, and change relations live in the mined
+# whitelist asset alone: the per-(subtask, target) files calibrate them and the
+# ``<subtask>_all.json`` union supplies the one set the whole run shares. There
+# is no hand-written fallback here on purpose -- a scale profile that does not
+# come from the task's own demonstrations makes a relation token mean a
+# different metric distance than the one it was mined for, silently.
+#
+# All distances in metres.
+
+temporal:
+  K: 5
+
+contact:
+  eps_force: 0.05
+
+grasp:
+  max_angle: 30
+  tcp_approach_axis_local: [0.0, 0.0, 1.0]
+
+support:
+  eps_z: 0.02
+  min_vertical_force_ratio: 0.5
+
+affordances:
+  # Mined per MS-HAB task by scenegraph/tools/build_affordances.py into
+  # <asset_dir>/<task_group>.json. Paths resolve relative to this file.
+  asset_dir: affordances
+  # EE-object affordance compatibility is always enabled. Obj-obj contact /
+  # contain compatibility remains useful for tool-style interactions (e.g. a
+  # knife contacting food). Obj-obj support-fit is useful for place-style
+  # tasks, but passive support during pick (drawer/counter -> bowl) is already
+  # represented by the physical support edge and otherwise adds misleading
+  # affordance chips.
+  object_object_compatibility: true
+  object_object_contact_compatibility: true
+  object_object_support_compatibility: true
+  object_object_contain_compatibility: true
+  # A physical object-object relation already holding in the initial state is
+  # scene layout, not an action opportunity the policy must discover. Keep its
+  # physical and spatial facts, but suppress compatibility facts for that pair
+  # for the rest of the episode.
+  suppress_initial_physical_pair_compatibility: true
+  # Frame the capture reads. Zero is the reset observation, whose
+  # pairwise contact buffer has not been filled by a physics step and
+  # reports touches between bodies far apart.
+  initial_physical_pair_frame: 1
+  # Beyond this centre distance an obj-obj pair skips scoring and reports
+  # unobserved with no value, so no change is accumulated for a pair that is
+  # nowhere near interacting. ee-obj is never distance-gated.
+  object_object_compat_max_distance: 2.0
+
+# Compatibility normalization. Each per-component mismatch (metres for pos /
+# width / xy / vertical / radial / axial, radians for orient) is clipped to
+# its norm before averaging into the [0, 1] compatibility score. The whitelist
+# asset may override these per (subtask, target).
+#
+#   pos       -- ee--object anchor distance (grasp + ee contact compat).
+#   orient    -- approach-axis / surface-normal angle.
+#   width     -- gripper-width spread for grasp.
+#   xy        -- supported.bottom_anchor offset from supporter.surface_anchor.
+#   vertical  -- gap / interpenetration along supporter.surface_normal.
+#   radial    -- containee.key_anchor distance to container.entry_axis line.
+#   axial     -- containee.key_anchor distance past the [0, depth] interval.
+compat_norm:
+  pos: 0.10
+  orient: 1.5707963267948966
+  width: 0.04
+  xy: 0.05
+  vertical: 0.03
+  radial: 0.02
+  axial: 0.03
+
+# Root of the per-task-group whitelist trees. The run reads exactly one of
+# them -- <dir>/<task_group>/ -- and fails loud if no file matches the active
+# (subtask, target). Task-group namespacing is not cosmetic: the same object
+# rests on different furniture in each MS-HAB task, so a file from another
+# group would load and validate while describing a scene this run never enters.
+# Mine these via scenegraph/tools/prepare_assets.py. Overridden by
+# env.maniskill.graph.whitelist_dir when that is set (which must then point at
+# the group directory itself).
+whitelists:
+  dir: subtask_whitelists
+
+selection:
+  n_max: 8                          # vertex capacity including the ee node
+

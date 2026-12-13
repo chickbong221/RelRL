@@ -1,0 +1,269 @@
+{
+  "_n_successful_rollouts": 30,
+  "_pruned_from": {
+    "members": 12,
+    "membership_policy": "full-evidence"
+  },
+  "_schema_version": 5,
+  "bin_edges": {
+    "contact-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "contact-compatibility-change": [
+      -0.0021877465396605068,
+      -0.00030385368606395926,
+      0.00030385368606395926,
+      0.0021877465396605068
+    ],
+    "contain-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "ee-manipuland-height-offset": [
+      -0.2276685905456543,
+      -0.07588953018188477,
+      0.07588953018188477,
+      0.2276685905456543
+    ],
+    "ee-manipuland-height-offset-change": [
+      -0.021513741016387943,
+      -0.002988019585609437,
+      0.002988019585609437,
+      0.021513741016387943
+    ],
+    "ee-object-height-offset": [
+      -0.640694759935141,
+      -0.2135649199783803,
+      0.2135649199783803,
+      0.640694759935141
+    ],
+    "ee-object-height-offset-change": [
+      -0.036983499526977534,
+      -0.005136597156524658,
+      0.005136597156524658,
+      0.036983499526977534
+    ],
+    "ee-object-planar-distance": [
+      0.17480997323813874,
+      0.3496199464762775,
+      0.5244299197144162,
+      0.699239892952555
+    ],
+    "ee-object-planar-distance-change": [
+      -0.02934607087869029,
+      -0.004075843177595874,
+      0.004075843177595874,
+      0.02934607087869029
+    ],
+    "ee-site-height-offset": [
+      -0.3045859796446928,
+      -0.10152865988156427,
+      0.10152865988156427,
+      0.3045859796446928
+    ],
+    "ee-site-planar-distance": [
+      0.06989391192548802,
+      0.13978782385097605,
+      0.20968173577646407,
+      0.2795756477019521
+    ],
+    "ee-structural-surface-height-offset": [
+      -0.3069345085535451,
+      -0.1023115028511817,
+      0.1023115028511817,
+      0.3069345085535451
+    ],
+    "ee-structural-surface-height-offset-change": [
+      -0.06213971460992296,
+      -0.008630515918044855,
+      0.008630515918044855,
+      0.06213971460992296
+    ],
+    "grasp-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "grasp-compatibility-change": [
+      -0.010094241526572177,
+      -0.0014019779898016913,
+      0.0014019779898016913,
+      0.010094241526572177
+    ],
+    "object-object-height-offset": [
+      -0.4893633203930866,
+      -0.16312110679769556,
+      0.16312110679769556,
+      0.4893633203930866
+    ],
+    "object-object-height-offset-change": [
+      -0.002519173654562456,
+      -0.0003498852298003411,
+      0.0003498852298003411,
+      0.002519173654562456
+    ],
+    "object-object-planar-distance": [
+      0.1738346656461121,
+      0.3476693312922242,
+      0.5215039969383364,
+      0.6953386625844484
+    ],
+    "object-object-planar-distance-change": [
+      -0.010287359633497474,
+      -0.0014287999490968713,
+      0.0014287999490968713,
+      0.010287359633497474
+    ],
+    "support-compatibility": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "support-compatibility-change": [
+      -0.004695096995270159,
+      -0.0006520968048986331,
+      0.0006520968048986331,
+      0.004695096995270159
+    ]
+  },
+  "bin_stats_observed": {
+    "contact_compatibility": 1.0,
+    "contact_compatibility_change": 0.6754379727130376,
+    "ee_manipuland_height_offset": 0.6556779146194458,
+    "ee_manipuland_height_offset_change": 0.3099902868270874,
+    "ee_object_height_offset": 1.2594247795641422,
+    "ee_object_height_offset_change": 0.3099902868270874,
+    "ee_object_planar_distance": 1.7251851491449062,
+    "ee_object_planar_distance_change": 0.3661224248295159,
+    "ee_site_height_offset": 0.6167260811475561,
+    "ee_site_planar_distance": 0.4904397400058276,
+    "ee_structural_surface_height_offset": 0.6226570123432268,
+    "ee_structural_surface_height_offset_change": 0.30741325093249156,
+    "grasp_compatibility": 0.8402305176105141,
+    "grasp_compatibility_change": 0.6091162322023045,
+    "object_object_height_offset": 0.9413405883454942,
+    "object_object_height_offset_change": 1.3588013458120418,
+    "object_object_planar_distance": 1.7777317333637883,
+    "object_object_planar_distance_change": 1.0651726974111344,
+    "support_compatibility": 1.0,
+    "support_compatibility_change": 0.3508256998691823
+  },
+  "bin_stats_robust": {
+    "contact_compatibility": 1.0,
+    "contact_compatibility_change": 0.003646244232767511,
+    "ee_manipuland_height_offset": 0.37944765090942384,
+    "ee_manipuland_height_offset_change": 0.03585623502731324,
+    "ee_object_height_offset": 1.0678245998919016,
+    "ee_object_height_offset_change": 0.0616391658782959,
+    "ee_object_planar_distance": 0.8740498661906937,
+    "ee_object_planar_distance_change": 0.04891011813115048,
+    "ee_site_height_offset": 0.5076432994078214,
+    "ee_site_planar_distance": 0.34946955962744014,
+    "ee_structural_surface_height_offset": 0.5115575142559085,
+    "ee_structural_surface_height_offset_change": 0.10356619101653827,
+    "grasp_compatibility": 0.617627846021022,
+    "grasp_compatibility_change": 0.016823735877620295,
+    "object_object_height_offset": 0.8156055339884778,
+    "object_object_height_offset_change": 0.004198622757604093,
+    "object_object_planar_distance": 0.8691733282305606,
+    "object_object_planar_distance_change": 0.017145599389162457,
+    "support_compatibility": 0.8335504348089322,
+    "support_compatibility_change": 0.007825161658783598
+  },
+  "members": {
+    "actor:008_pudding_box": {
+      "family": "manipuland",
+      "interaction_rollouts": 30,
+      "interaction_types": [
+        "contact",
+        "grasp",
+        "support"
+      ],
+      "kind": "actor",
+      "name": "obj_0",
+      "roles": [
+        "interacted"
+      ]
+    },
+    "actor:frl_apartment_table_02": {
+      "family": "structural-surface",
+      "interaction_rollouts": 6,
+      "interaction_types": [
+        "contact",
+        "support"
+      ],
+      "kind": "actor",
+      "name": "scs-[0,1,2,3,4,5,6,7]_frl_apartment_table_02-5",
+      "roles": [
+        "interacted",
+        "support"
+      ],
+      "structural_surface": true,
+      "structural_surface_reason": "collision half-extent 0.459m horizontal >= 0.3m",
+      "support_rollouts": 13,
+      "supports": [
+        "actor:008_pudding_box"
+      ]
+    },
+    "actor:frl_apartment_tvstand": {
+      "family": "structural-surface",
+      "interaction_rollouts": 10,
+      "interaction_types": [
+        "contact",
+        "support"
+      ],
+      "kind": "actor",
+      "name": "scs-[0,1,2,3,4,5,6,7]_frl_apartment_tvstand-2",
+      "roles": [
+        "interacted",
+        "support"
+      ],
+      "structural_surface": true,
+      "structural_surface_reason": "collision half-extent 0.301m horizontal >= 0.3m",
+      "support_rollouts": 17,
+      "supports": [
+        "actor:008_pudding_box"
+      ]
+    },
+    "link:kitchen_counter-0/body": {
+      "family": "structural-surface",
+      "interaction_rollouts": 11,
+      "interaction_types": [
+        "contact",
+        "support"
+      ],
+      "kind": "link",
+      "name": "body",
+      "roles": [
+        "interacted",
+        "support"
+      ],
+      "structural_surface": true,
+      "structural_surface_reason": "collision half-extent 0.328m horizontal >= 0.3m",
+      "support_rollouts": 43,
+      "supports": [
+        "actor:008_pudding_box"
+      ]
+    },
+    "spatial:ee_rest_site": {
+      "interaction_types": [],
+      "kind": "spatial",
+      "roles": [
+        "spatial"
+      ]
+    }
+  },
+  "membership_policy": "target-supporters",
+  "sites": {
+    "spatial:ee_rest_site": {
+      "metric": "euclidean",
+      "provenance": "MS-HAB PickSubtask success requires the end effector back at rest while still holding the object: norm(tcp - base_link.pose * ee_rest_pos_wrt_base) <= pick_cfg.ee_rest_thresh, both read live. The robot-static and object-static halves of success are separate conditions and are not expressed by this site. Scoped to pick: no other subtask defines an ee_rest_thresh.",
+      "provider": "mshab_ee_rest",
+      "site_type": "point",
+      "source": "origin",
+      "subject": "ee"
+    }
+  },
+  "subtask": "pick",
+  "target": "actor:008_pudding_box",
+  "task_group": "tidy_house"
+}
