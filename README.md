@@ -14,6 +14,10 @@ conda activate dreamer
 MS-HAB tasks also need [MS-HAB](https://github.com/arth-shukla/mshab) and its assets (`MS_ASSET_DIR`).
 Logging goes to TensorBoard and Weights & Biases. Run `wandb login`, or pass `wandb.enabled=false`.
 
+## Training logs
+
+All training and evaluation curves are public on Weights & Biases: [RelRL project](https://wandb.ai/letuanhf-hanoi-university-of-science-and-technology/RelRL).
+
 ## Supported tasks
 
 | Suite | Tasks | Config |
