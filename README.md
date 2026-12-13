@@ -58,28 +58,3 @@ commands are in [`sim_vla/README.md`](sim_vla/README.md).
 python -m unittest discover -s tests -t .
 bash sim_vla/run_tests.sh
 ```
-
-## Citation
-
-If you use this code, please cite:
-
-```bibtex
-@misc{relrl2026,
-  title  = {RelRL: Scene-Graph World Models with Graph-Derived Progress},
-  author = {Le, Tuan},
-  year   = {2026},
-  url    = {https://github.com/chickbong221/RelRL}
-}
-```
-
-## Acknowledgements
-
-This code builds on [R2-Dreamer](https://github.com/NM512/r2dreamer). It also uses
-[ManiSkill](https://github.com/haosulab/ManiSkill), [MS-HAB](https://github.com/arth-shukla/mshab),
-[LeRobot / SmolVLA](https://github.com/huggingface/lerobot), and adapted baselines from
-[SOLD](https://github.com/maltemosbach/sold) and [TD-MPC2](https://github.com/nicklashansen/tdmpc2),
-which keep their original licenses under `sim_vla/`.
-
-## License
-
-MIT, see [`LICENSE`](LICENSE).
